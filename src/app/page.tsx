@@ -86,7 +86,7 @@ export default function Home() {
 
   return (
     <div className="bg-black text-white selection:bg-white selection:text-black min-h-screen">
-      <nav className={`fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 transition-all duration-500 ${isScrolled ? "py-4 bg-black/80 backdrop-blur-lg" : "py-6 bg-transparent"}`}>
+      <nav className={`fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 transition-all duration-500 ${isScrolled || isMobileMenuOpen ? "py-4 bg-black border-b border-white/10" : "py-6 bg-transparent"}`}>
         <div className="flex items-center gap-3 relative z-[60]">
           <div className="relative w-4 h-10 shadow-[0_0_15px_rgba(255,255,255,0.1)] rounded-full border border-white/20 overflow-hidden flex-shrink-0 bg-white">
             <div className="absolute inset-0 w-[200%] h-[200%]"
@@ -125,14 +125,14 @@ export default function Home() {
           {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
         </button>
 
-        {/* Mobile Menu Overlay */}
-        <div className={`fixed inset-0 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center transition-all duration-500 lg:hidden ${isMobileMenuOpen ? "opacity-100 visible z-50" : "opacity-0 invisible pointer-events-none -z-10"}`}>
-          <ul className="flex flex-col space-y-8 text-xl font-bold uppercase tracking-widest text-center mt-20">
-            <li><a href="#home" onClick={(e) => scrollTo(e, 'home')} className="hover:text-gray-400 transition-colors">Home</a></li>
-            <li><a href="#pricing" onClick={(e) => scrollTo(e, 'pricing')} className="hover:text-gray-400 transition-colors">Servicios</a></li>
-            <li><a href="#booking" onClick={(e) => scrollTo(e, 'booking')} className="hover:text-gray-400 transition-colors">Reserva tu cita</a></li>
-            <li><a href="#location" onClick={(e) => scrollTo(e, 'location')} className="hover:text-gray-400 transition-colors">Ubicación</a></li>
-            <li><a href="#about" onClick={(e) => scrollTo(e, 'about')} className="hover:text-gray-400 transition-colors">Equipo</a></li>
+        {/* Mobile Menu Dropdown */}
+        <div className={`absolute top-full left-0 w-full bg-black border-b border-white/10 flex flex-col items-center transition-all duration-300 lg:hidden overflow-hidden ${isMobileMenuOpen ? "max-h-[400px] py-8 opacity-100 visible" : "max-h-0 py-0 opacity-0 invisible"}`}>
+          <ul className="flex flex-col space-y-6 text-sm font-bold uppercase tracking-widest text-center w-full">
+            <li><a href="#home" onClick={(e) => scrollTo(e, 'home')} className="block hover:text-gray-400 transition-colors py-2">Home</a></li>
+            <li><a href="#pricing" onClick={(e) => scrollTo(e, 'pricing')} className="block hover:text-gray-400 transition-colors py-2">Servicios</a></li>
+            <li><a href="#booking" onClick={(e) => scrollTo(e, 'booking')} className="block hover:text-gray-400 transition-colors py-2">Reserva tu cita</a></li>
+            <li><a href="#location" onClick={(e) => scrollTo(e, 'location')} className="block hover:text-gray-400 transition-colors py-2">Ubicación</a></li>
+            <li><a href="#about" onClick={(e) => scrollTo(e, 'about')} className="block hover:text-gray-400 transition-colors py-2">Equipo</a></li>
           </ul>
         </div>
       </nav>
