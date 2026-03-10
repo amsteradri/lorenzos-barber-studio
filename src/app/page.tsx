@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
-import { Scissors, MapPin, Clock } from "lucide-react";
-import Magnet from "@/components/Magnet";
+import { Scissors, MapPin, Clock, Menu, X, Instagram } from "lucide-react";
 import SpotlightCard from "@/components/SpotlightCard";
 import LightRays from "@/components/LightRays";
 import Squares from "@/components/Squares";
@@ -42,9 +41,11 @@ const pricingData = [
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
+    setIsMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -86,7 +87,7 @@ export default function Home() {
   return (
     <div className="bg-black text-white selection:bg-white selection:text-black min-h-screen">
       <nav className={`fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 transition-all duration-500 ${isScrolled ? "py-4 bg-black/80 backdrop-blur-lg" : "py-6 bg-transparent"}`}>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 relative z-[60]">
           <div className="relative w-4 h-10 shadow-[0_0_15px_rgba(255,255,255,0.1)] rounded-full border border-white/20 overflow-hidden flex-shrink-0 bg-white">
             <div className="absolute inset-0 w-[200%] h-[200%]"
                  style={{ 
@@ -115,6 +116,25 @@ export default function Home() {
           <li><a href="#location" onClick={(e) => scrollTo(e, 'location')} className="hover:text-gray-400 transition-colors">Ubicación</a></li>
           <li><a href="#about" onClick={(e) => scrollTo(e, 'about')} className="hover:text-gray-400 transition-colors">Equipo</a></li>
         </ul>
+
+        {/* Mobile Hamburger Button */}
+        <button 
+          className="lg:hidden text-white relative z-[60]"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+        </button>
+
+        {/* Mobile Menu Overlay */}
+        <div className={`fixed inset-0 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center transition-all duration-500 lg:hidden ${isMobileMenuOpen ? "opacity-100 visible z-50" : "opacity-0 invisible pointer-events-none -z-10"}`}>
+          <ul className="flex flex-col space-y-8 text-xl font-bold uppercase tracking-widest text-center mt-20">
+            <li><a href="#home" onClick={(e) => scrollTo(e, 'home')} className="hover:text-gray-400 transition-colors">Home</a></li>
+            <li><a href="#pricing" onClick={(e) => scrollTo(e, 'pricing')} className="hover:text-gray-400 transition-colors">Servicios</a></li>
+            <li><a href="#booking" onClick={(e) => scrollTo(e, 'booking')} className="hover:text-gray-400 transition-colors">Reserva tu cita</a></li>
+            <li><a href="#location" onClick={(e) => scrollTo(e, 'location')} className="hover:text-gray-400 transition-colors">Ubicación</a></li>
+            <li><a href="#about" onClick={(e) => scrollTo(e, 'about')} className="hover:text-gray-400 transition-colors">Equipo</a></li>
+          </ul>
+        </div>
       </nav>
 
       {/* HERO */}
@@ -133,26 +153,22 @@ export default function Home() {
           </motion.p>
           
           <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-6 mt-16 z-20">
-            <Magnet className="w-full sm:w-64">
-              <a 
+            <a 
                 href="https://booksy.com/es-es/117102_lorenzos-barber-studio_barberia_53172_urbanizacion-el-bosque?do=invite&_branch_match_id=920662538396341726&utm_medium=profile_share_from_profile&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FV90i3DIvyd81w80%2ByrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAZlD5LTwAAAA%3D" 
                 target="_blank" rel="noopener noreferrer"
-                className="group relative px-10 py-5 bg-white text-black font-bold uppercase tracking-widest text-xs flex items-center justify-center overflow-hidden w-full"
+                className="group relative px-10 py-5 bg-white text-black font-bold uppercase tracking-widest text-xs flex items-center justify-center overflow-hidden w-full sm:w-64"
               >
                 <span className="relative z-10">Reserva tu cita</span>
                 <div className="absolute inset-0 bg-gray-300 translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out z-0"></div>
               </a>
-            </Magnet>
-            <Magnet className="w-full sm:w-64">
-              <a 
+            <a 
                 href="#location"
                 onClick={(e) => scrollTo(e, 'location')}
-                className="group relative px-10 py-5 border border-white text-white font-bold uppercase tracking-widest text-xs flex items-center justify-center overflow-hidden w-full cursor-pointer"
+                className="group relative px-10 py-5 border border-white text-white font-bold uppercase tracking-widest text-xs flex items-center justify-center overflow-hidden w-full sm:w-64 cursor-pointer"
               >
                 <span className="relative z-10 group-hover:text-black transition-colors duration-300">Ubicación</span>
                 <div className="absolute inset-0 bg-white translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out z-0"></div>
               </a>
-            </Magnet>
           </div>
         </div>
       </section>
@@ -242,17 +258,18 @@ export default function Home() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-white shiny-text mb-4 inline-block">tu hueco</span>
             </h3>
             <p className="text-gray-400 text-lg md:text-xl font-light tracking-wider mb-14 max-w-xl text-balance">
-              La excelencia no admite esperas. Únete a la cultura del estilo premium y reserva tu sesión hoy mismo.
+              Tu imagen en las mejores manos. Reserva tu cita y disfruta de un servicio donde cada detalle cuenta.
             </p>
-            <Magnet>
-              <a 
-                href="https://booksy.com/es-es/117102_lorenzos-barber-studio_barberia_53172_urbanizacion-el-bosque?do=invite&_branch_match_id=920662538396341726&utm_medium=profile_share_from_profile&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FV90i3DIvyd81w80%2ByrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAZlD5LTwAAAA%3D" 
+            <a 
+                href="https://booksy.com/es-es/117102_lorenzos-barber-studio_barberia_53172_urbanizacion-el-bosque?do=invite&_branch_match_id=920662538396341726&utm_medium=profile_share_from_profile&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FV90i3DIvyd81w80%2ByrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAZlD5LTwAAAA%3D"
                 target="_blank" rel="noopener noreferrer"
-                className="group relative px-12 py-6 bg-white text-black font-extrabold uppercase tracking-widest text-sm inline-flex items-center justify-center overflow-hidden hover:bg-gray-100 transition-colors duration-300"
+                className="group relative px-12 py-6 bg-white text-black font-extrabold uppercase tracking-widest text-sm inline-flex items-center justify-center overflow-hidden transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
               >
-                <span className="relative z-10">Reservar ahora</span>
+                <span className="relative z-10 flex items-center transition-transform duration-500 group-hover:-translate-x-3">
+                  Reservar ahora
+                </span>
+                <svg className="absolute right-8 w-5 h-5 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
               </a>
-            </Magnet>
           </SpotlightCard>
         </motion.div>
       </section>
@@ -308,6 +325,9 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} viewport={{ once: true }} className="text-center space-y-6 max-w-3xl mx-auto">
             <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white shiny-text">Nuestra Esencia</h3>
             <p className="text-gray-500 leading-relaxed font-light text-lg text-balance mt-4">La visión de convertir el corte de cabello en un arte minimalista y sublime. En Lorenzo&apos;s Barber Studio, fusionamos las técnicas más puras con una estética vanguardista. Menos es más, pero cada detalle es todo.</p>
+            <a href="https://www.instagram.com/lorenzo_barberst/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-8 text-white uppercase tracking-widest text-xs font-bold border border-white/20 px-6 py-3 rounded-full hover:bg-white hover:text-black transition-colors duration-300">
+              <Instagram className="w-4 h-4" /> Instagram Oficial
+            </a>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* Samuel */}
@@ -315,8 +335,8 @@ export default function Home() {
               <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100" style={{ backgroundImage: "url('/samu.png')" }} />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-500" />
               <div className="relative z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                <h4 className="text-3xl font-bold uppercase tracking-widest text-white mt-auto block drop-shadow-md">Samuel Lorenzo</h4>
-                <p className="text-gray-300 mt-2 tracking-widest text-xs uppercase font-bold group-hover:text-white transition-colors duration-500 drop-shadow-md">Master Barber & Founder</p>
+                <a href="https://www.instagram.com/samuel_sn16/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 mt-auto w-max group/ig hover:text-gray-300 transition-colors"><h4 className="text-3xl font-bold uppercase tracking-widest text-white drop-shadow-md">Samuel Lorenzo</h4><Instagram className="w-6 h-6 text-white/50 group-hover/ig:text-white transition-colors" /></a>
+                <p className="text-gray-300 mt-2 tracking-widest text-xs uppercase font-bold group-hover:text-white transition-colors duration-500 drop-shadow-md flex items-center">Master Barber & Founder <span className="mx-2 text-white/40">|</span> <svg className="w-[18px] h-[13px] mx-1.5 inline-block rounded-[2px] shadow-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="100" height="200" fill="#ffffff"/><rect x="100" width="100" height="200" fill="#0071c6"/><rect x="200" width="100" height="200" fill="#ffc926"/></svg> Canarias</p>
               </div>
             </motion.div>
             {/* Nahuel */}
@@ -324,8 +344,8 @@ export default function Home() {
               <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100" style={{ backgroundImage: "url('/nahuel.png')" }} />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-500" />
               <div className="relative z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                <h4 className="text-3xl font-bold uppercase tracking-widest text-white mt-auto block drop-shadow-md">Nahuel Martínez</h4>
-                <p className="text-gray-300 mt-2 tracking-widest text-xs uppercase font-bold group-hover:text-white transition-colors duration-500 drop-shadow-md">Barber Experto</p>
+                <a href="https://www.instagram.com/nahuel_mrtnz/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 mt-auto w-max group/ig hover:text-gray-300 transition-colors"><h4 className="text-3xl font-bold uppercase tracking-widest text-white drop-shadow-md">Nahuel Martínez</h4><Instagram className="w-6 h-6 text-white/50 group-hover/ig:text-white transition-colors" /></a>
+                <p className="text-gray-300 mt-2 tracking-widest text-xs uppercase font-bold group-hover:text-white transition-colors duration-500 drop-shadow-md flex items-center">Barber Experto <span className="mx-2 text-white/40">|</span> <svg className="w-[18px] h-[13px] mx-1.5 inline-block rounded-[2px] shadow-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="100" height="200" fill="#ffffff"/><rect x="100" width="100" height="200" fill="#0071c6"/><rect x="200" width="100" height="200" fill="#ffc926"/></svg> Canarias</p>
               </div>
             </motion.div>
           </div>
