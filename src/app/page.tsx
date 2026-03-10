@@ -86,7 +86,7 @@ export default function Home() {
 
   return (
     <div className="bg-black text-white selection:bg-white selection:text-black min-h-screen">
-      <nav className={`fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 transition-all duration-500 ${isScrolled || isMobileMenuOpen ? "py-4 bg-black border-b border-white/10" : "py-6 bg-transparent"}`}>
+      <nav className={`fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 transition-all duration-500 ${isScrolled || isMobileMenuOpen ? "py-4 bg-black/90 backdrop-blur-lg" : "py-6 bg-transparent"}`}>
         <div className="flex items-center gap-3 relative z-[60]">
           <div className="relative w-4 h-10 shadow-[0_0_15px_rgba(255,255,255,0.1)] rounded-full border border-white/20 overflow-hidden flex-shrink-0 bg-white">
             <div className="absolute inset-0 w-[200%] h-[200%]"
@@ -140,7 +140,7 @@ export default function Home() {
       {/* HERO */}
       <section id="home" ref={heroRef} className="relative h-screen flex flex-col items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0 z-0 bg-black/80" style={{ y: yBg }}>
-          <div className="w-full h-[120%] bg-cover bg-center opacity-30" style={{ backgroundImage: "url('/fondo.png')" }} />
+          <div className="w-full h-[120%] bg-cover bg-center opacity-15" style={{ backgroundImage: "url('/fondo.png')" }} />
         </motion.div>
         
         <div className="relative z-10 text-center flex flex-col items-center mt-20 px-4">
@@ -148,7 +148,7 @@ export default function Home() {
           <h2 ref={textRef} className="text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter shiny-text">
             Lorenzo&apos;s<br /> Barber Studio
           </h2>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 2 }} className="mt-6 text-lg md:text-xl tracking-widest font-light uppercase text-gray-400">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 2 }} className="mt-6 text-lg md:text-xl tracking-widest font-medium uppercase text-gray-200 drop-shadow-md">
             El que se pela, se estrena
           </motion.p>
           
