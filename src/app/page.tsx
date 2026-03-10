@@ -105,7 +105,7 @@ export default function Home() {
             `}</style>
           </div>
           <h1 className="text-xl font-bold uppercase tracking-widest text-white">
-            Lorenzo<span className="font-light">BarberStudio</span>
+            Lorenzo&apos;s <span className="font-light">Barber Studio</span>
           </h1>
         </div>
         <ul className="flex space-x-12 text-sm lowercase tracking-widest hidden lg:flex">
@@ -126,7 +126,7 @@ export default function Home() {
         <div className="relative z-10 text-center flex flex-col items-center mt-20 px-4">
           <Scissors className="w-12 h-12 mb-8 opacity-80" strokeWidth={1} />
           <h2 ref={textRef} className="text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter shiny-text">
-            Lorenzo<br /> Barber Studio
+            Lorenzo&apos;s<br /> Barber Studio
           </h2>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 2 }} className="mt-6 text-lg md:text-xl tracking-widest font-light uppercase text-gray-400">
             El que se pela, se estrena
@@ -217,10 +217,10 @@ export default function Home() {
         <div className="absolute inset-0 flex flex-col items-center justify-center opacity-[0.03] select-none z-0 overflow-hidden pointer-events-none">
           <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ repeat: Infinity, ease: "linear", duration: 25 }} className="flex w-max text-[18vw] font-black uppercase tracking-tighter text-white whitespace-nowrap">
             <div className="flex gap-16 pr-16 items-center">
-              <span>LORENZO BARBER STUDIO</span><span>+</span><span>PREMIUM EXPERIENCES</span><span>+</span>
+              <span>LORENZO&apos;S BARBER STUDIO</span><span>+</span><span>PREMIUM EXPERIENCES</span><span>+</span>
             </div>
             <div className="flex gap-16 pr-16 items-center">
-              <span>LORENZO BARBER STUDIO</span><span>+</span><span>PREMIUM EXPERIENCES</span><span>+</span>
+              <span>LORENZO&apos;S BARBER STUDIO</span><span>+</span><span>PREMIUM EXPERIENCES</span><span>+</span>
             </div>
           </motion.div>
           
@@ -307,7 +307,7 @@ export default function Home() {
         <div className="max-w-7xl w-full mx-auto flex flex-col gap-20">
           <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} viewport={{ once: true }} className="text-center space-y-6 max-w-3xl mx-auto">
             <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white shiny-text">Nuestra Esencia</h3>
-            <p className="text-gray-500 leading-relaxed font-light text-lg text-balance mt-4">La visión de convertir el corte de cabello en un arte minimalista y sublime. En Lorenzo Barber Studio, fusionamos las técnicas más puras con una estética vanguardista. Menos es más, pero cada detalle es todo.</p>
+            <p className="text-gray-500 leading-relaxed font-light text-lg text-balance mt-4">La visión de convertir el corte de cabello en un arte minimalista y sublime. En Lorenzo&apos;s Barber Studio, fusionamos las técnicas más puras con una estética vanguardista. Menos es más, pero cada detalle es todo.</p>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* Samuel */}
@@ -333,7 +333,7 @@ export default function Home() {
       </section>
       
       <footer className="py-12 px-5 md:px-10 bg-black border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs uppercase tracking-widest text-gray-600 font-bold">
-        <p>© 2026 Lorenzo Barber Studio.</p>
+        <p>© 2026 Lorenzo&apos;s Barber Studio.</p>
         <p className="text-[10px] text-gray-500 text-center md:text-right">
           Desarrollado y diseñado por{' '}
           <a 
