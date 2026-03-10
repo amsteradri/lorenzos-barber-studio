@@ -42,6 +42,7 @@ const pricingData = [
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -55,6 +56,20 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      
+      const sections = ['home', 'pricing', 'booking', 'location', 'about'];
+      let current = 'home';
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          // Select when the top of the section crosses 30% of the viewport height
+          if (rect.top <= window.innerHeight * 0.3) {
+            current = section;
+          }
+        }
+      }
+      setActiveSection(current);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -86,8 +101,8 @@ export default function Home() {
 
   return (
     <div className="bg-black text-white selection:bg-white selection:text-black min-h-screen">
-      <nav className={`fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 transition-all duration-500 ${isScrolled || isMobileMenuOpen ? "py-4 bg-black/90 backdrop-blur-lg" : "py-6 bg-transparent"}`}>
-        <div className="flex items-center gap-3 relative z-[60]">
+      <nav className={`fixed top-0 left-0 w-full z-50 flex items-center px-6 md:px-10 transition-all duration-500 ${isScrolled || isMobileMenuOpen ? "py-4 bg-black/90 backdrop-blur-lg" : "py-6 bg-transparent"}`}>
+        <div className="flex-1 flex items-center gap-3 relative z-[60]">
           <div className="relative w-4 h-10 shadow-[0_0_15px_rgba(255,255,255,0.1)] rounded-full border border-white/20 overflow-hidden flex-shrink-0 bg-white">
             <div className="absolute inset-0 w-[200%] h-[200%]"
                  style={{ 
@@ -109,21 +124,23 @@ export default function Home() {
             Lorenzo&apos;s <span className="font-light">Barber Studio</span>
           </h1>
         </div>
-        <ul className="flex space-x-12 text-sm lowercase tracking-widest hidden lg:flex">
-          <li><a href="#home" onClick={(e) => scrollTo(e, 'home')} className="hover:text-gray-400 transition-colors">Home</a></li>
-          <li><a href="#pricing" onClick={(e) => scrollTo(e, 'pricing')} className="hover:text-gray-400 transition-colors">Servicios</a></li>
-          <li><a href="#booking" onClick={(e) => scrollTo(e, 'booking')} className="hover:text-gray-400 transition-colors">Reserva tu cita</a></li>
-          <li><a href="#location" onClick={(e) => scrollTo(e, 'location')} className="hover:text-gray-400 transition-colors">Ubicación</a></li>
-          <li><a href="#about" onClick={(e) => scrollTo(e, 'about')} className="hover:text-gray-400 transition-colors">Equipo</a></li>
+        <ul className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 space-x-12 text-sm lowercase tracking-widest hidden lg:flex z-[60]">
+          <li><a href="#home" onClick={(e) => scrollTo(e, 'home')} className={`transition-all duration-300 pb-1 border-b ${activeSection === 'home' ? 'text-white border-white' : 'text-gray-500 border-transparent hover:text-white'}`}>Home</a></li>
+          <li><a href="#pricing" onClick={(e) => scrollTo(e, 'pricing')} className={`transition-all duration-300 pb-1 border-b ${activeSection === 'pricing' ? 'text-white border-white' : 'text-gray-500 border-transparent hover:text-white'}`}>Servicios</a></li>
+          <li><a href="#booking" onClick={(e) => scrollTo(e, 'booking')} className={`transition-all duration-300 pb-1 border-b ${activeSection === 'booking' ? 'text-white border-white' : 'text-gray-500 border-transparent hover:text-white'}`}>Reserva tu cita</a></li>
+          <li><a href="#location" onClick={(e) => scrollTo(e, 'location')} className={`transition-all duration-300 pb-1 border-b ${activeSection === 'location' ? 'text-white border-white' : 'text-gray-500 border-transparent hover:text-white'}`}>Ubicación</a></li>
+          <li><a href="#about" onClick={(e) => scrollTo(e, 'about')} className={`transition-all duration-300 pb-1 border-b ${activeSection === 'about' ? 'text-white border-white' : 'text-gray-500 border-transparent hover:text-white'}`}>Equipo</a></li>
         </ul>
 
-        {/* Mobile Hamburger Button */}
-        <button 
-          className="lg:hidden text-white relative z-[60]"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-        </button>
+        {/* Mobile Hamburger Button Container */}
+        <div className="flex-1 flex justify-end relative z-[60]">
+          <button 
+            className="lg:hidden text-white"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+          </button>
+        </div>
 
         {/* Mobile Menu Dropdown */}
         <div className={`absolute top-full left-0 w-full bg-black border-b border-white/10 flex flex-col items-center transition-all duration-300 lg:hidden overflow-hidden ${isMobileMenuOpen ? "max-h-[400px] py-8 opacity-100 visible" : "max-h-0 py-0 opacity-0 invisible"}`}>
@@ -329,10 +346,10 @@ export default function Home() {
               <Instagram className="w-4 h-4" /> Instagram Oficial
             </a>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
             {/* Samuel */}
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} viewport={{ once: true }} className="group relative h-[600px] w-full overflow-hidden flex items-end p-8 rounded-2xl">
-              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100" style={{ backgroundImage: "url('/samu.png')" }} />
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} viewport={{ once: true }} className="group relative h-[550px] w-full max-w-[450px] mx-auto overflow-hidden flex items-end p-6 rounded-2xl">
+              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 opacity-80 group-hover:opacity-100" style={{ backgroundImage: "url('/samu.png')" }} />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-500" />
               <div className="relative z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <a href="https://www.instagram.com/samuel_sn16/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 mt-auto w-max group/ig hover:text-gray-300 transition-colors"><h4 className="text-3xl font-bold uppercase tracking-widest text-white drop-shadow-md">Samuel Lorenzo</h4><Instagram className="w-6 h-6 text-white/50 group-hover/ig:text-white transition-colors" /></a>
@@ -340,8 +357,8 @@ export default function Home() {
               </div>
             </motion.div>
             {/* Nahuel */}
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 1 }} viewport={{ once: true }} className="group relative h-[600px] w-full overflow-hidden flex items-end p-8 rounded-2xl">
-              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100" style={{ backgroundImage: "url('/nahuel.png')" }} />
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 1 }} viewport={{ once: true }} className="group relative h-[550px] w-full max-w-[450px] mx-auto overflow-hidden flex items-end p-6 rounded-2xl">
+              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 opacity-80 group-hover:opacity-100" style={{ backgroundImage: "url('/nahuel.png')" }} />
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-500" />
               <div className="relative z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <a href="https://www.instagram.com/nahuel_mrtnz/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 mt-auto w-max group/ig hover:text-gray-300 transition-colors"><h4 className="text-3xl font-bold uppercase tracking-widest text-white drop-shadow-md">Nahuel Martínez</h4><Instagram className="w-6 h-6 text-white/50 group-hover/ig:text-white transition-colors" /></a>
